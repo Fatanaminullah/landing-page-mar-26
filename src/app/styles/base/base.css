@@ -1,0 +1,128 @@
+/**
+ * Color Theming
+ * The following contains ShadCn default theme colors of zinc.
+ * For best practice, always use .text-foreground instead of .text-black, .bg-primary/50 instead of .bg-blue-500, and so on
+ * For better understanding, please visit https://ui.shadcn.com/docs/theming
+ */
+
+@layer base {
+  :root {
+    /* Brand colors
+     * Add custom color from the your project here and apply it on ShadCn colors section below
+     * e.g. --brandname-blue: 200 71% 15%;
+     *      Applied on e.g. --primary: var(--brandname-blue); */
+    --brandname-blue: 201 94% 41%;
+
+    /* ShadCn colors
+     * Change the default zinc color with one of the followings Tailwind's default gray colors: slate, gray, zinc, neutral, stone
+     * Change the colors below to match your project's theme either using var(--tw-color) or var(--brand-color) */
+    --background: var(--tw-white);
+    --foreground: var(--tw-zinc-900);
+
+    --primary: var(--tw-black); /* Commonly edited color */
+    --primary-foreground: var(--tw-white);
+
+    --secondary: var(--tw-white);
+    --secondary-foreground: var(--tw-black);
+
+    --muted: var(--tw-zinc-400);
+    --muted-foreground: var(--tw-zinc-600);
+
+    --success: var(--tw-green-500); /* Commonly edited color */
+    --success-foreground: var(--tw-white);
+
+    --destructive: var(--tw-red-500); /* Commonly edited color */
+    --destructive-foreground: var(--tw-white);
+
+    --accent: var(--tw-zinc-400);
+    --accent-foreground: var(--tw-black);
+
+    --card: var(--tw-white);
+    --card-foreground: var(--tw-black);
+
+    --popover: var(--tw-white);
+    --popover-foreground: var(--tw-black);
+
+    --border: var(--tw-zinc-400);
+    --input: var(--tw-zinc-400);
+    --ring: var(--tw-black);
+
+    --chart-1: var(--tw-red-500);
+    --chart-2: var(--tw-teal-500);
+    --chart-3: var(--tw-blue-700);
+    --chart-4: var(--tw-yellow-400);
+    --chart-5: var(--tw-orange-400);
+
+    /* Border radius for card, input and buttons */
+    --radius: 0.5rem;
+
+    /* Typography – font sizes (use with text-* theme classes only) */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    --font-size-5xl: 3rem;
+    --font-size-6xl: 3.75rem;
+    --font-size-7xl: 4.5rem;
+    --font-size-8xl: 6rem;
+    --font-size-9xl: 8rem;
+
+    /* Typography – font weights (use with font-* theme classes only) */
+    --font-weight-thin: 100;
+    --font-weight-extralight: 200;
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --font-weight-black: 900;
+  }
+
+  /* Dark class can be use for dark mode or dark section */
+  .dark {
+    --background: var(--tw-black);
+    --foreground: var(--tw-white);
+
+    --card: var(--tw-black);
+    --card-foreground: var(--tw-white);
+
+    --popover: var(--tw-black);
+    --popover-foreground: var(--tw-white);
+
+    --primary: var(--tw-white); /* Commonly edited color */
+    --primary-foreground: var(--tw-black);
+
+    --secondary: var(--tw-zinc-400);
+    --secondary-foreground: var(--tw-white);
+
+    --muted: var(--tw-zinc-400);
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: var(--tw-zinc-400);
+    --accent-foreground: var(--tw-white);
+
+    --success: var(--tw-green-500); /* Commonly edited color */
+    --success-foreground: var(--tw-white);
+
+    --destructive: var(--tw-red-500); /* Commonly edited color */
+    --destructive-foreground: var(--tw-white);
+
+    --border: var(--tw-zinc-400);
+    --input: var(--tw-zinc-400);
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

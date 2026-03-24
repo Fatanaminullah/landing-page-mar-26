@@ -1,0 +1,186 @@
+---
+globs: *.tsx,*.ts
+description: GSAP animation and scroll trigger patterns
+---
+
+# Animation System
+
+## Core Pattern
+
+Wrap components with `Anim` for scroll-based animations:
+
+```tsx
+import { Anim } from "@/components/global/Anim"
+
+export function Component() {
+  return (
+    <Anim variant="fadeInUp" duration={1.2} delay={0.3} fraction={0.1}>
+      <div>Animated content</div>
+    </Anim>
+  )
+}
+```
+
+## Animation Configuration
+
+- [src/lib/animations.ts](mdc:src/lib/animations.ts): Central animation configurations
+- All animation types and settings defined in `ANIMATION_CONFIGS`
+- Type-safe `AnimationType` union with 33+ animation options
+
+## Animation Types
+
+### Fade Animations
+
+- `fadeIn`: Simple opacity transition
+- `fadeInUp`: Fade in from bottom with 30px upward movement
+- `fadeInDown`: Fade in from top with 30px downward movement
+- `fadeInLeft`: Fade in from right with 30px leftward movement
+- `fadeInRight`: Fade in from left with 30px rightward movement
+
+### Slide Animations
+
+- `slideInUp`: Slide in from bottom (100% height)
+- `slideInDown`: Slide in from top (100% height)
+- `slideInLeft`: Slide in from right (100% width)
+- `slideInRight`: Slide in from left (100% width)
+
+### Zoom Animations
+
+- `zoomIn`: Scale from 0.3 to 1 with opacity
+- `zoomInUp`: Zoom from far below with scale
+- `zoomInDown`: Zoom from far above with scale
+- `zoomInLeft`: Zoom from far right with scale
+- `zoomInRight`: Zoom from far left with scale
+- `zoomInSm`: Small zoom animation (scale from 1.2 to 1)
+
+### Bounce Animations
+
+- `bounceIn`: Scale from 0.3 to 1 with elastic easing
+- `bounceInUp/Down/Left/Right`: Bounce from directions with elastic easing
+
+### Rotate Animations
+
+- `rotateIn`: Rotate from -200° to 0°
+- `rotateInDownLeft/DownRight/UpLeft/UpRight`: Corner-based rotations
+
+### Flip Animations
+
+- `flipInX`: Flip on X-axis from -90° to 0°
+- `flipInY`: Flip on Y-axis from -90° to 0°
+
+### Special Animations
+
+- `lightSpeedIn`: Fast slide with skew effect
+- `pulse`: Scale up and down rhythmically
+- `heartBeat`: Double pulse effect like heartbeat
+- `jackInTheBox`: Scale and rotate from corner
+- `rollIn`: Slide in while rotating
+- `swing`: Pendulum-like rotation
+- `wobble`: Multiple rotation oscillations
+- `jello`: Skew distortion effect
+
+## Animation Props
+
+```tsx
+interface AnimProps {
+  children: React.ReactNode
+  variant?: AnimationType // 33+ available animations (default: "fadeIn")
+  duration?: number // Default: 1
+  delay?: number // Default: 0
+  ease?: string // Default: "power2.out"
+  fraction?: number // Default: 0.1 (0-1), viewport offset percentage for trigger
+  className?: string
+}
+```
+
+## Animation Configuration Structure
+
+```tsx
+// External configuration in src/lib/animations.ts
+export interface AnimationConfig {
+  initialState: gsap.TweenVars
+  animationState: gsap.TweenVars
+  ease?: string
+  needsOverflowHidden?: boolean
+  customTimeline?: (
+    element: HTMLElement,
+    duration: number,
+    tl: gsap.core.Timeline
+  ) => void
+}
+```
+
+## Performance Optimizations
+
+- **Automatic Cleanup**: Proper ScrollTrigger cleanup prevents memory leaks
+- **Efficient Refs**: Uses refs for direct DOM manipulation
+- **Conditional Rendering**: Only creates animations when element is mounted
+- **State Reset**: Clears previous animations before applying new ones
+- **Configuration-Based**: External config reduces component complexity
+
+## Custom Hooks
+
+- `useScrollTracker()`: Track scroll percentage with intersection observer
+- `useScrollAnim()`: Viewport-triggered animations (not ready for production)
+- `useViewDatalayer()`: Analytics tracking on view
+
+## Animation Libraries
+
+- **GSAP**: Primary animation library with ScrollTrigger
+- **Framer Motion**: Available for complex interactions
+- **React Intersection Observer**: View detection
+
+## Providers Required
+
+- Animation components need proper provider setup in layout
+- Scroll-based animations automatically triggered on viewport entry
+
+## ScrollTrigger Configuration
+
+- **Trigger Start**: `"top bottom-=${percent}%"` - `percent` is computed as `fraction * 100`. Example: `fraction=0.25` → `start: "top bottom-=25%"`.
+- **Trigger End**: `"bottom top"` - Animation ends when element leaves viewport
+- **Toggle Actions**: `"play none none none"` - Play on enter, no reverse on leave
+- **Automatic Cleanup**: All ScrollTriggers are killed on component unmount
+
+### Overflow Handling Wrapper
+
+- When an animation requires overflow handling, a wrapper applies `h-full overflow-hidden` to contain slide animations while preserving layout height.
+
+## Animation Details
+
+### Fade Animations
+
+- `fadeIn`: Opacity: 0 → 1
+- `fadeInUp/Down/Left/Right`: Opacity + directional movement (30px)
+
+### Slide Animations
+
+- `slideInUp/Down/Left/Right`: Slide from 100% distance
+- Requires overflow-hidden wrapper (automatically applied)
+
+### Zoom Animations
+
+- `zoomIn`: Scale from 0.3 → 1 with opacity
+- `zoomInUp/Down/Left/Right`: Scale from 0.1 → 1 with directional movement
+
+### Bounce Animations
+
+- All bounce animations use `elastic.out(1, 0.3)` easing
+- Scale from 0.3 → 1 with directional movement
+
+### Special Animations
+
+- `pulse`: Custom timeline with scale 1 → 1.05 → 1
+- `heartBeat`: Custom timeline with double pulse effect
+- `wobble`: Custom timeline with multiple rotation steps
+- `jello`: Custom timeline with skew distortion steps
+
+## Best Practices
+
+1. **Configuration**: All animations defined in external config file
+2. **Type Safety**: Use `AnimationType` for proper TypeScript support
+3. **ScrollTrigger**: Automatically configured for viewport entry
+4. **Overflow Handling**: Automatically applied for animations that need it
+5. **Custom Timelines**: Complex animations use custom timeline functions
+6. **Performance**: Component handles cleanup automatically
+7. **Extensibility**: Add new animations by updating config file only

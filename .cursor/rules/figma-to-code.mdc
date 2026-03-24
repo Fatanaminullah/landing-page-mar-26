@@ -1,0 +1,26 @@
+---
+description: MCP Figma
+alwaysApply: false
+---
+
+## Figma Integration
+
+MCP Figma tools for code generation following project conventions.
+
+**CRITICAL: Component Placement**
+
+- **NEVER** place components or sections generated from Figma under `src/sections/`
+- **ALWAYS** place Figma-generated components in `src/components/` (e.g., `src/components/custom/` or `src/components/ui/`)
+- The `src/sections/` directory is reserved for default components that are **ONLY** added via the `@create-atom` command
+- If you need to create a new section component, use the `@create-atom` command instead of placing it directly in `src/sections/`
+
+**Key Requirements**:
+
+- HSL color format: `--color: 210 100% 50%;`
+- Atomic component structure with TypeScript props
+- Shadcn/ui components preferred
+- GSAP animations with Anim wrapper
+- Mobile-first responsive design
+- Place components in `src/components/` directory structure
+
+**Reference**: [MCP Figma Workflow](../../docs/workflow/mcp-figma.md)

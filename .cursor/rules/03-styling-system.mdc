@@ -1,0 +1,69 @@
+---
+globs: *.css,*.tsx
+description: Tailwind CSS styling patterns and color system
+---
+
+# Styling System
+
+## No Arbitrary Values (Design Tokens Only)
+
+**All colors, font sizes, and font weights must use project-defined design tokens.** Do not use Tailwind arbitrary value syntax for these; they must be configurable and consistent across the project.
+
+### Colors — Forbidden and Allowed
+
+- **Forbidden:** `text-[#333]`, `bg-[#fff]`, `text-[rgb(0,0,0)]`, `border-[#ccc]`, or any `*-[hex/rgb/hsl literal]`
+- **Use instead:** Semantic tokens from base.css and Tailwind theme, e.g. `text-foreground`, `text-muted-foreground`, `bg-primary`, `bg-background`, `text-gray-600`, or extend [src/app/styles/base/base.css](mdc:src/app/styles/base/base.css) / [tailwind.presets.ts](mdc:tailwind.presets.ts) and use the new token name (e.g. `text-primary`).
+
+### Font Size — Forbidden and Allowed
+
+- **Forbidden:** `text-[12px]`, `text-[1rem]`, `text-[0.875rem]`, or any `text-[...]` with a raw length
+- **Use instead:** Theme font size classes only: `text-xs`, `text-sm`, `text-base`, `text-lg`, `text-xl`, `text-2xl`, `text-3xl`, `text-4xl`, `text-5xl`, `text-6xl`, `text-7xl`, `text-8xl`, `text-9xl`. Sizes are defined via CSS variables in [src/app/styles/base/base.css](mdc:src/app/styles/base/base.css) (`--font-size-*`) and mapped in [tailwind.config.ts](mdc:tailwind.config.ts). Change the variable values to adjust sizes project-wide.
+
+### Font Weight — Forbidden and Allowed
+
+- **Forbidden:** `font-[500]`, `font-weight-[500]`, `font-[700]`, or any arbitrary weight value
+- **Use instead:** Theme font weight classes only: `font-thin`, `font-extralight`, `font-light`, `font-normal`, `font-medium`, `font-semibold`, `font-bold`, `font-extrabold`, `font-black`. Weights are defined via CSS variables in [src/app/styles/base/base.css](mdc:src/app/styles/base/base.css) (`--font-weight-*`) and mapped in [tailwind.config.ts](mdc:tailwind.config.ts). Change the variable values to adjust weights project-wide.
+
+### Summary
+
+| Category   | Do not use              | Use instead                          |
+|-----------|--------------------------|--------------------------------------|
+| Color     | `text-[#333]`, `bg-[#fff]` | `text-foreground`, `bg-primary`, etc. |
+| Font size | `text-[12px]`, `text-[1rem]` | `text-xs`, `text-sm`, `text-base`, … |
+| Font weight | `font-[500]`, `font-weight-[700]` | `font-normal`, `font-medium`, `font-bold`, … |
+
+## Color System (HSL Format Required)
+
+- [src/app/styles/base/base.css](mdc:src/app/styles/base/base.css): Shadcn color definitions + typography variables
+- [src/app/styles/base/colors-tailwind.css](mdc:src/app/styles/base/colors-tailwind.css): Extended Tailwind colors
+- [src/app/styles/base/colors-social.css](mdc:src/app/styles/base/colors-social.css): Social media colors
+
+**HSL Format**: `--color-name: 210 100% 50%;` (no `hsl()` wrapper)
+
+## Utility Classes
+
+- [src/app/styles/utilities/utilities.css](mdc:src/app/styles/utilities/utilities.css): Custom utilities
+- `.container`: Responsive padding (`px-5 md:px-10`)
+- `.py-main`: Section padding (`py-10 md:py-20`)
+- `.py-main-sm`: Smaller section padding (`py-5 md:py-10`)
+
+## Class Usage Patterns
+
+- Use semantic Shadcn classes: `bg-primary`, `text-foreground`, `border-border`
+- Mobile-first responsive: `sm:`, `md:`, `lg:`, `xl:`, `2xl:`
+- **No arbitrary values for color, font size, or font weight** — use design tokens only (see above)
+- Use `cn()` utility for conditional classes
+
+## Component Styling
+
+```tsx
+import { cn } from "@/lib"
+
+export function Component({ className, ...props }) {
+  return (
+    <div className={cn("base-classes", className)} {...props}>
+      {/* content */}
+    </div>
+  )
+}
+```

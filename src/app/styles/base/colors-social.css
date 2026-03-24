@@ -1,0 +1,24 @@
+@layer base {
+  :root {
+    /* Social colors */
+    --instagram: 329 69% 52%;
+    --twitter: 197 100% 56%;
+    --facebook: 220 89% 52%;
+    --linkedin: 200 100% 36%;
+    --opensea: 209 77% 51%;
+    --youtube: 4 82% 47%;
+    --pinterest: 356 100% 45%;
+    --whatsapp: 144 61% 52%;
+    --medium: 156 100% 34%;
+    --tiktok: 346 87% 53%;
+    --discord: 227 57% 64%;
+    --email: 5 73% 59%;
+    --soundcloud: 17 100% 53%;
+    --snapchat: 51 100% 50%;
+    --reddit: 15 100% 50%;
+    --github: 0 0% 20%;
+    --dribbble: 340 82% 60%;
+    --spotify: 140 100% 30%;
+    --telegram: 197 100% 56%;
+  }
+}

@@ -1,0 +1,48 @@
+---
+globs: *.ts,*.tsx
+---
+
+# TypeScript Patterns
+
+## Type Organization
+
+- [src/lib/types/](mdc:src/lib/types/): Centralized type definitions
+- [src/lib/types/general.ts](mdc:src/lib/types/general.ts): General app types
+- [src/lib/types/http-handler.ts](mdc:src/lib/types/http-handler.ts): API types
+
+## Component Props Types
+
+```tsx
+// Standard component props pattern
+export type ComponentNameProps = {
+  data?: {
+    title?: string | null
+    // ... specific props
+  } & AdditionalTypeSection
+} & React.HTMLAttributes<HTMLDivElement>
+```
+
+## Section Mapping Types
+
+- Use `SectionsName` union type for section names
+- Follow `SectionsMappingProps` structure for section data
+- Include `sort: number` for ordering
+
+## Import/Export Patterns
+
+```tsx
+// Named exports for components
+export { ComponentName } from "./ComponentName"
+
+// Type exports
+export type { ComponentNameProps } from "./ComponentName"
+
+// Re-exports from index files
+export * from "./types"
+```
+
+## Hook Types
+
+- Custom hooks return object with destructured values
+- Use generic types for reusable hooks: `useDebounce<T>`
+- Include proper dependency arrays in useEffect

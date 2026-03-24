@@ -1,0 +1,65 @@
+---
+globs: *.tsx,*.ts
+description: Component patterns and atomic structure
+---
+
+# Component Patterns
+
+## Atomic Component Structure
+
+All atom components follow this pattern:
+
+- `ComponentName.tsx`: Main component
+- `ComponentName.stories.tsx`: Storybook stories
+- `data.ts`: Component data/props
+
+## Component Props Pattern
+
+```tsx
+export type AtomsComponentProps = {
+  data?: {
+    title?: string | null
+    // ... component-specific props
+  } & AdditionalTypeSection
+} & React.HTMLAttributes<HTMLDivElement>
+```
+
+## Section Mapping System
+
+- [src/sections/map-sections.ts](mdc:src/sections/map-sections.ts): Central type definitions
+- All sections registered in `SectionsName` union type
+- Type-safe props mapping via `SectionsMappingProps`
+- **IMPORTANT**: Only components created via `@create-atom` command are registered in the section mapping system
+- Components from Figma or other sources should NOT be added to the section mapping system
+
+## Available Component Categories
+
+Atom components are organized by category in `src/sections/atoms/`:
+- **banners**: Banner/hero sections (1-4)
+- **blog**: Blog listing and detail components (1-8)
+- **contact**: Contact form sections (1-2)
+- **footer**: Footer components (1)
+- **general**: General-purpose sections (2-5, 7-15)
+- **newsletter**: Newsletter signup components (2-4)
+- **stats**: Statistics display components (6)
+- **team**: Team member sections (1)
+- **testimony**: Testimonial components (1-4)
+- **thumbnails**: Thumbnail grid components (1-11)
+- **timeline**: Timeline components (1)
+
+## Import Standards
+
+- Custom components: `@/components/anti/` or `@/components/global/`
+- UI components: `@/components/ui/`
+- Assets: `@/assets` (exports: bgs, brands, commons, dummies, icons)
+- Utilities: `@/lib` (exports: utils, types, metadata, constants, animations)
+- Global animation wrapper: `import Anim from "@/components/global/Anim"`
+- Hooks: `@/hooks/`
+- Store: `@/store/`
+
+## Component Requirements
+
+- Wrap components with `Anim` for scroll animations
+- Use `className` prop with `cn()` utility for class merging
+- Extend `React.HTMLAttributes<HTMLDivElement>` for div-based components
+- Include `AdditionalTypeSection` in data props for status management

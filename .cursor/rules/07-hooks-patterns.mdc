@@ -1,0 +1,36 @@
+---
+globs: *.ts,*.tsx
+description: Custom React hooks patterns and utilities
+---
+
+# Custom Hooks Patterns
+
+## Available Hooks
+
+- [useBreakpoint](mdc:src/hooks/useBreakpoint.ts): Media query breakpoints (sm, md, lg, xl, xxl)
+- [useDebounce](mdc:src/hooks/useDebounce.ts): Debounced values (generic type support)
+- [useMousePosition](mdc:src/hooks/useMousePosition.ts): Mouse tracking (x, y coordinates)
+- [useScrollTracker](mdc:src/hooks/useScrollTracker.ts): Scroll percentage tracking
+- [useScrollAnim](mdc:src/hooks/useScrollAnim.ts): Viewport-triggered animations (experimental)
+- [useViewDatalayer](mdc:src/hooks/useViewDatalayer.ts): Analytics tracking on viewport entry
+
+## Hook Patterns
+
+```tsx
+// Generic type pattern
+export default function useDebounce<T>(value: T, delay: number): T
+
+// Object return pattern
+export function useBreakpoint() {
+  return { sm, md, lg, xl, xxl }
+}
+
+// Intersection observer pattern
+const [ref, inView] = useInView({ threshold: 0.5, triggerOnce: true })
+```
+
+## External Dependencies
+
+- `usehooks-ts`: Additional utility hooks
+- `react-intersection-observer`: Viewport detection
+- Dependencies must be listed in useEffect arrays

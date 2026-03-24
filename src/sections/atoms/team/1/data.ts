@@ -1,0 +1,63 @@
+export const data = {
+  status: true,
+  title: "Meet the Team",
+  text: "Get to know the amazing people who make our company great.",
+  list: [
+    {
+      id: "person-1",
+      name: "John Doe",
+      role: "CEO",
+      text: "John leads our company with a vision for innovation and excellence.",
+      avatar: "https://shadcnblocks.com/images/block/avatar-1.webp",
+    },
+    {
+      id: "person-2",
+      name: "Jane Smith",
+      role: "CTO",
+      text: "Jane is the tech genius behind our cutting-edge products.",
+      avatar: "https://shadcnblocks.com/images/block/avatar-2.webp",
+    },
+    {
+      id: "person-3",
+      name: "Emily Johnson",
+      role: "CFO",
+      text: "Emily manages our finances with precision and care.",
+      avatar: "https://shadcnblocks.com/images/block/avatar-3.webp",
+    },
+    {
+      id: "person-4",
+      name: "Michael Brown",
+      role: "COO",
+      text: "Michael ensures our operations run smoothly and efficiently.",
+      avatar: "https://shadcnblocks.com/images/block/avatar-4.webp",
+    },
+    {
+      id: "person-5",
+      name: "Sarah Davis",
+      role: "Marketing Manager",
+      text: "Sarah drives our marketing efforts with creativity and strategy.",
+      avatar: "https://shadcnblocks.com/images/block/avatar-5.webp",
+    },
+    {
+      id: "person-6",
+      name: "David Wilson",
+      role: "Product Manager",
+      text: "David oversees product development from concept to launch.",
+      avatar: "https://shadcnblocks.com/images/block/avatar-6.webp",
+    },
+    {
+      id: "person-7",
+      name: "Laura Martinez",
+      role: "HR Manager",
+      text: "Laura takes care of our team's well-being and growth.",
+      avatar: "https://shadcnblocks.com/images/block/avatar-7.webp",
+    },
+    {
+      id: "person-8",
+      name: "James Anderson",
+      role: "Lead Developer",
+      text: "James leads our development team with expertise and passion.",
+      avatar: "https://shadcnblocks.com/images/block/avatar-8.webp",
+    },
+  ],
+}

@@ -1,0 +1,41 @@
+---
+description: Development commands and workflow patterns
+---
+
+# Development Workflow
+
+## Commands Reference
+
+**Preferred**: Use Bun for faster performance
+- **Dev server**: `bun run dev` or `npm run dev` (localhost:3000)
+- **Storybook**: `bun run storybook` or `npm run storybook` (port 6006)
+- **Build**: `bun run build` or `npm run build` (production)
+- **Start**: `bun run start` or `npm start` (production server, port 6006)
+- **Lint**: `bun run lint` or `npm run lint`
+- **Install**: `bun install` or `npm install`
+
+## File Structure Rules
+
+1. **Page components**: `src/app/{page}/_components/`
+2. **Global components**: `src/components/`
+3. **Atomic sections**: `src/sections/atoms/{type}/{number}/`
+4. **Custom hooks**: `src/hooks/`
+5. **State stores**: `src/store/`
+
+## Animation System
+
+- GSAP with ScrollTrigger for scroll-based animations
+- Wrap components with `Anim` from `@/components/global/Anim`
+- Use intersection observer hooks for view tracking
+
+## Form Handling
+
+- React Hook Form with Zod validation
+- Form components from `@/components/ui/form`
+- Standard validation patterns in component files
+
+## Asset Management
+
+- Images: `@/assets` imports
+- Public assets: `/public/` directory
+- Icons: Lucide React preferred

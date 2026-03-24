@@ -1,0 +1,56 @@
+---
+alwaysApply: true
+---
+
+# AntiPlayground Architecture
+
+**Next.js 16.0.7 App Router** with React 19, TypeScript, Tailwind CSS, Shadcn/ui, GSAP animations, and Zustand state management.
+
+## Core Structure
+
+- [src/sections/map-sections.ts](mdc:src/sections/map-sections.ts): Type-safe section mapping system with union types
+- [src/components/anti/](mdc:src/components/anti/): Custom components (background, cursor, swiper, etc.)
+- [src/components/ui/](mdc:src/components/ui/): Radix UI-based components (shadcn/ui pattern)
+- [src/components/global/](mdc:src/components/global/): Global components (Anim wrapper, providers)
+- [src/hooks/](mdc:src/hooks/): Custom React hooks for common functionality
+- [src/store/](mdc:src/store/): Zustand stores for state management
+- [src/lib/](mdc:src/lib/): Utilities, constants, and shared logic
+- [src/assets/](mdc:src/assets/): Asset exports (images, icons, brands, dummies)
+
+## Component Categories
+
+1. **Atoms** (`src/sections/atoms/`): Atomic UI components by type (banners, blog, contact, etc.)
+   - **IMPORTANT**: All components in `src/sections/` are default components
+   - **ONLY** added via the `@create-atom` command (see [.cursor/commands/create-atom.md](mdc:.cursor/commands/create-atom.md))
+   - **NEVER** manually add components to `src/sections/` or modify existing ones without using the command
+2. **Squarespace** (`src/sections/squarespace/`): Template-style components by page type
+3. **Global** (`src/components/global/`): Reusable components like animation wrappers
+4. **Custom Components** (`src/components/`): Components created from Figma or other sources should be placed here, NOT in `src/sections/`
+
+## Key Features
+
+- **A/B Testing**: Integrated A/B testing provider (`AbTestingProvider`) with cookie-based user identification
+- **Error Monitoring**: Sentry integration for error tracking (`@sentry/nextjs`)
+- **Internationalization**: next-i18n-router for multi-language support (locales: "id", "en", default: "id")
+- **Analytics**: Google Analytics via @next/third-parties with scroll depth tracking
+- **Theme System**: Light/dark mode with next-themes (`ThemeProvider`)
+- **SEO**: Metadata utilities (`generateMetadataSeo`, `YoastSeoToMetadata`) and sitemap generation
+- **Scroll Tracking**: ScrollProvider for analytics scroll depth events
+
+## Key Files
+
+- [CLAUDE.md](mdc:CLAUDE.md): Development commands and architecture overview
+- [package.json](mdc:package.json): Dependencies and scripts
+- [src/app/layout.tsx](mdc:src/app/layout.tsx): Root layout with providers (ThemeProvider, AbTestingProvider)
+- [src/lib/metadata.ts](mdc:src/lib/metadata.ts): SEO metadata utilities
+- [src/lib/utils.ts](mdc:src/lib/utils.ts): Utility functions (cn, SEO, A/B testing)
+
+## Development Commands
+
+- `bun run dev` or `npm run dev`: Development server (localhost:3000)
+- `bun run storybook` or `npm run storybook`: Storybook dev (port 6006)
+- `bun run build` or `npm run build`: Production build
+- `bun run lint` or `npm run lint`: Linting
+- `bun run start` or `npm start`: Production server (port 6006)
+
+**Note**: Bun is preferred for faster performance. All commands work with both Bun and npm.

@@ -1,0 +1,12 @@
+# Run quality score check (generates QUALITY_SCORE.md)
+node scripts/quality-score.mjs
+
+# Auto-stage generated files
+git add QUALITY_SCORE.md
+git add quality-score.json
+
+# Run linting
+bun run lint
+
+# Run build
+bun run build

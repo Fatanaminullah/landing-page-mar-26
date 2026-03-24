@@ -1,0 +1,11 @@
+@import "tailwindcss/base";
+@import "./styles/base/colors-tailwind.css";
+@import "./styles/base/colors-social.css";
+@import "./styles/base/base.css";
+
+@import "tailwindcss/components";
+@import "./styles/components/hover-underline.css";
+@import "./styles/components/hover-block.css";
+
+@import "tailwindcss/utilities";
+@import "./styles/utilities/utilities.css";
